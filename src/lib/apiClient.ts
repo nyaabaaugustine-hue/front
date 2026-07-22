@@ -44,10 +44,15 @@ function coerceNumberFields<T extends Record<string, any>>(obj: T, fields: (keyo
 // ── Base fetch helpers ────────────────────────────────────────────────────────
 
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+// The original Render hostname was retired. Keep stale Vercel environment
+// values from routing login requests to that non-existent service.
+const apiHost = configuredApiUrl?.includes('decon-fleet-api.onrender.com')
+  ? 'https://decon-front.onrender.com'
+  : configuredApiUrl;
 // Render serves this API beneath /api. Accept either the Render host or a full
 // /api URL in Vercel's environment settings so login cannot silently hit /auth.
-const API_BASE = configuredApiUrl
-  ? (configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`)
+const API_BASE = apiHost
+  ? (apiHost.endsWith('/api') ? apiHost : `${apiHost}/api`)
   : '/api';
 
 // ── Simple GET cache (5s TTL) ────────────────────────────────────────────────
