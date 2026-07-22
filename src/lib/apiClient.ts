@@ -43,7 +43,12 @@ function coerceNumberFields<T extends Record<string, any>>(obj: T, fields: (keyo
 
 // ── Base fetch helpers ────────────────────────────────────────────────────────
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+// Render serves this API beneath /api. Accept either the Render host or a full
+// /api URL in Vercel's environment settings so login cannot silently hit /auth.
+const API_BASE = configuredApiUrl
+  ? (configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`)
+  : '/api';
 
 // ── Simple GET cache (5s TTL) ────────────────────────────────────────────────
 // Eliminates redundant fetches when React re-renders or multiple components
@@ -165,7 +170,7 @@ const BACKEND_UNREACHABLE_MESSAGE =
   "Can't reach the backend server. " +
   (import.meta.env.DEV
     ? "Make sure `npm run server` is running (in its own terminal, at the same time as `npm run dev`) before signing in."
-    : "On Vercel, make sure your environment variables (especially DATABASE_URL) are set in the project dashboard.");
+    : "The backend is temporarily unreachable. Please try again in a moment.");
 
 export async function login(username: string, password: string): Promise<{ token: string; user: AuthUser }> {
   let res: Response;
