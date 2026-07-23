@@ -1,5 +1,6 @@
 import { useState, useEffect, type ReactNode } from 'react';
 import { getMe, logout, type AuthUser } from '@/lib/apiClient';
+import { useOneSignal } from '@/hooks/useOneSignal';
 import { AdminLogin } from '@/components/AdminLogin';
 import { ForceChangePassword } from '@/components/ForceChangePassword';
 import { FleetDashboard } from '@/components/FleetDashboard';
@@ -19,6 +20,7 @@ import { ReportsView } from '@/components/ReportsView';
 import { NotificationsView } from '@/components/NotificationsView';
 import { SettingsView } from '@/components/SettingsView';
 import { AuditView } from '@/components/AuditView';
+import { NotificationBell } from '@/components/NotificationBell';
 import { LicensesView } from '@/components/LicensesView';
 import { ContractsView } from '@/components/ContractsView';
 import { EvaluationsView } from '@/components/EvaluationsView';
@@ -253,6 +255,8 @@ export default function App() {
     });
   }, []);
 
+  useOneSignal(user?.id ?? null);
+
   const handleLogin = async () => {
     const u = await getMe();
     setUser(u);
@@ -427,6 +431,7 @@ export default function App() {
               </div>
             </div>
             <div className="flex items-center gap-3">
+              <NotificationBell onNavigate={handleNavigate} />
               <button
                 onClick={() => setDarkMode(!darkMode)}
                 className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all duration-200"
