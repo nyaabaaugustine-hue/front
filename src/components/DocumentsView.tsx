@@ -37,7 +37,7 @@ import {
 import { cn } from '@/lib/utils';
 import { notify } from '../lib/notify';
 import {
-  getDocumentsForVehicle,
+  getAllDocuments,
   getVehicles,
   createDocument,
   daysUntilExpiry,
@@ -149,21 +149,14 @@ export function DocumentsView({ role }: { role: string }) {
     setLoading(true);
     setError(null);
     try {
-      const v = await getVehicles();
+      const [v, docs] = await Promise.all([getVehicles(), getAllDocuments()]);
       setVehicles(v);
 
-      const docResults = await Promise.allSettled(
-        v.map((veh) => getDocumentsForVehicle(veh.id))
-      );
-
-      const enriched: EnrichedDoc[] = [];
-      docResults.forEach((res, idx) => {
-        if (res.status === 'fulfilled') {
-          res.value.forEach((doc) => {
-            enriched.push({ ...doc, _vehicle: v[idx] });
-          });
-        }
-      });
+      const vehicleMap = new Map(v.map(veh => [veh.id, veh]));
+      const enriched: EnrichedDoc[] = docs.map(doc => ({
+        ...doc,
+        _vehicle: vehicleMap.get(doc.vehicleId),
+      }));
 
       enriched.sort((a, b) => new Date(b.issueDate).getTime() - new Date(a.issueDate).getTime());
       setAllDocs(enriched);

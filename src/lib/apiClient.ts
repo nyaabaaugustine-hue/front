@@ -319,6 +319,12 @@ export function getDocumentsForVehicle(vehicleId: string): Promise<VehicleDocume
   );
 }
 
+export function getAllDocuments(): Promise<VehicleDocument[]> {
+  return get<VehicleDocument[]>('/documents').then((rows) =>
+    rows.map((r) => convertKeys<VehicleDocument>(r)),
+  );
+}
+
 export function createDocument(data: Partial<VehicleDocument>): Promise<VehicleDocument> {
   return post<VehicleDocument>('/documents', data).then((r) => convertKeys<VehicleDocument>(r));
 }

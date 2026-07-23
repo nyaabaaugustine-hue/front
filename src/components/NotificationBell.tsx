@@ -2,9 +2,10 @@ import { useRef, useState, useEffect } from 'react';
 import { Bell } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useNotificationsData } from '@/hooks/useNotificationsData';
+import type { View } from '@/App';
 
 interface NotificationBellProps {
-  onNavigate: (view: string) => void;
+  onNavigate: (view: View) => void;
 }
 
 export function NotificationBell({ onNavigate }: NotificationBellProps) {

@@ -66,7 +66,7 @@ const ROLE_BADGES = {
   viewer: { label: 'Viewer', icon: Eye, color: 'from-slate-500 to-slate-600' },
 };
 
-type View =
+export type View =
   | 'dashboard' | 'analytics' | 'vehicle'
   | 'vehicles' | 'vehicle-categories' | 'vehicle-lifecycle'
   | 'drivers' | 'driver-licenses' | 'driver-contracts' | 'driver-evaluations'
