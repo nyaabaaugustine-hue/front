@@ -30,3 +30,9 @@ coverage/
 
 # TypeScript
 *.tsbuildinfo
+
+# Local docs (not tracked — personal copies)
+README.md
+PROGRESS.md
+social/
+notes/
