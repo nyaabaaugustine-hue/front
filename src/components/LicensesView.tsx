@@ -46,6 +46,10 @@ import { cn } from '@/lib/utils';
 import { notify } from '../lib/notify';
 import {
   getDrivers,
+  getDriverLicenses,
+  createDriverLicense,
+  updateDriverLicense,
+  deleteDriverLicense,
   canWrite,
   canDelete,
 } from '@/lib/apiClient';
@@ -116,30 +120,8 @@ const statusConfig: Record<string, { label: string; color: string; dot: string }
   },
 };
 
-// ── API stubs (to be replaced when apiClient adds these) ─────────────────────
-
-async function getDriverLicenses(): Promise<DriverLicense[]> {
-  const res = await fetch('/api/driver-licenses');
-  if (!res.ok) throw new Error('Failed to load licenses');
-  return res.json();
-}
-
-async function createDriverLicense(data: Partial<DriverLicense>): Promise<DriverLicense> {
-  const res = await fetch('/api/driver-licenses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-  if (!res.ok) throw new Error('Failed to create license');
-  return res.json();
-}
-
-async function updateDriverLicense(id: string, data: Partial<DriverLicense>): Promise<DriverLicense> {
-  const res = await fetch(`/api/driver-licenses/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-  if (!res.ok) throw new Error('Failed to update license');
-  return res.json();
-}
-
-async function deleteDriverLicense(id: string): Promise<void> {
-  const res = await fetch(`/api/driver-licenses/${id}`, { method: 'DELETE' });
-  if (!res.ok) throw new Error('Failed to delete license');
-}
+// ── API helpers ──────────────────────────────────────────────────────────────
+// Using apiClient functions which handle auth tokens automatically
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
