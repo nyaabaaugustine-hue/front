@@ -513,6 +513,7 @@ function DriverFormModal({
                         <SelectItem value="active">✅ Active</SelectItem>
                         <SelectItem value="on_leave">📅 On Leave</SelectItem>
                         <SelectItem value="inactive">⛔ Inactive</SelectItem>
+                        <SelectItem value="terminated">🚫 Terminated</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
